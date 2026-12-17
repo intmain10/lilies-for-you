@@ -57,7 +57,7 @@ h1{margin-bottom:12px}
 <main><header>♡ &nbsp;For your eyes only<button id=sound>♫ Play music</button></header>
 <figure><button id=bloom aria-label="Tap the lilies for a note, or use arrow keys to turn them"><canvas width=940 height=940></canvas></button><aside>Drag to turn · Tap for a note · Tap the sky to make a wish</aside></figure>
 <div class=side><div id=chapter>Chapter I · A castle under the stars</div><h1>Lilies for you</h1>
-<article><section aria-live=polite><small>From miles away</small><p>You told me you love lilies. I wish I could hand you these and see that smile.</p></section><button id=next>Open my first note ♡</button><em>With love, Shushant</em></article></div></main>
+<article><section aria-live=polite><small id=tag>From miles away</small><p id=line>You told me you love lilies. I wish I could hand you these and see that smile.</p></section><button id=next>Open my first note ♡</button><em>With love, Shushant</em></article></div></main>
 <div id=toast></div>
 <script>
 const $=s=>document.querySelector(s),b=$('#bloom'),sound=$('#sound'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -131,7 +131,7 @@ const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX'];
 let index=0,skip=false,kick=0;
 function next(){
 let [tag,line]=notes[index];index=(index+1)%notes.length;
-$('small').textContent=tag;$('p').textContent=line;$('#next').textContent=index?'One more note ♡':'Read the story again ♡';kick=performance.now();
+$('#tag').textContent=tag;$('#line').textContent=line;$('#next').textContent=index?'One more note ♡':'Read the story again ♡';kick=performance.now();
 setScene(index%SCENES.length);
 if(!reduce)$('section').animate([{opacity:0,transform:'translateY(10px)',filter:'blur(4px)'},{opacity:1,transform:'none',filter:'none'}],600);
 }
