@@ -129,8 +129,11 @@ const notes=[
 ];
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX'];
 let index=0,skip=false,kick=0;
+const shuf=arr=>{arr=arr.slice();for(let i=arr.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
+const ROMANTIC=[20,21,22,23,24,25,26,27,28,29],LAST=notes.length-1;
+let order;function newOrder(){let rest=notes.map((_,i)=>i).filter(i=>!ROMANTIC.includes(i)&&i!==LAST);order=[...shuf(ROMANTIC),...shuf(rest),LAST]}newOrder();
 function next(){
-let [tag,line]=notes[index];index=(index+1)%notes.length;
+let [tag,line]=notes[order[index]];index=(index+1)%notes.length;if(!index)newOrder();
 $('#tag').textContent=tag;$('#line').textContent=line;$('#next').textContent=index?'One more note ♡':'Read the story again ♡';kick=performance.now();
 setScene(index%SCENES.length);
 if(!reduce)$('section').animate([{opacity:0,transform:'translateY(10px)',filter:'blur(4px)'},{opacity:1,transform:'none',filter:'none'}],600);
